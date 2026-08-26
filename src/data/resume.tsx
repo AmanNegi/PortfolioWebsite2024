@@ -151,6 +151,12 @@ export const DATA: IResumeData = {
         icon: Icons.youtube,
         navbar: true,
       },
+      Instagram: {
+        name: "Instagram",
+        url: "https://www.instagram.com/amannegi.in",
+        icon: Icons.instagram,
+        navbar: true,
+      },
       email: {
         name: "Send Email",
         url: "#",
