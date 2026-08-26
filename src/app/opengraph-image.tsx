@@ -26,6 +26,8 @@ export default async function Image() {
           color: "#fafafa",
         }}
       >
+        {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders
+            this, not the browser; next/image does not work inside ImageResponse. */}
         <img
           src={avatarSrc}
           width={160}

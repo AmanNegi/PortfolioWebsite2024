@@ -1,5 +1,5 @@
-import { IconProps, Icons } from "@/components/icons";
-import { HomeIcon, NotebookIcon, LucideProps } from "lucide-react";
+import { Icons } from "@/components/icons";
+import { HomeIcon, LucideProps } from "lucide-react";
 import { ReactNode } from "react";
 
 interface IResumeData {
@@ -88,7 +88,7 @@ export const DATA: IResumeData = {
   description:
     "I build AI agents that do security work at Simbian. Product & UI engineering, LLM features, and open source since 2018. 💙",
   summary:
-    "I started in open source. Rocket.Chat merged my first real contribution in 2023, Google Summer of Code took me on as a contributor in 2024, and by 2025 I was mentoring someone else’s GSoC project there. Somewhere in the middle I gave my first talk, on open source, at FOSS United in my hometown. \n\nThat path led to CRED, where I spent seven months as a web engineer. I automated brand ad creation and cut campaign turnaround by 90%, and shipped Growth and Rewards campaigns from design through A/B testing to rollout. \n\nNow I build AI agents that do security work at Simbian. I wired Nuclei, ZAP and a supply-chain scanning pipeline into our Pentest Agent, then built the LLM layer on top: a validation loop that filters scanner findings before they reach a human, on-demand retest, live reasoning traces, and verdict summaries. I also moved our highest-traffic pages onto React and cut page transitions from 2 seconds to under 300ms. \n\nPython, TypeScript, React and Go. Based in Bengaluru.",
+    "I started in open source. Rocket.Chat merged my first real contribution in 2023, Google Summer of Code took me on as a contributor in 2024, and by 2025 I was mentoring someone else’s GSoC project there. Somewhere in the middle I gave my first talk, on open source, at FOSS United in my hometown. \n\nThat path led to CRED, where I spent seven months as a web engineer. I automated brand ad creation and cut campaign turnaround by 90%, and shipped Growth and Rewards campaigns from design through A/B testing to rollout. \n\nNow I'm at Simbian. Attackers already run AI on the offensive side, so we take the same approach on the defensive side. We build agents that automate network security operations: SOC, Pentest, and ThreatHunt. \n\nPython, TypeScript, React and Go. Based in Bengaluru.",
   avatarUrl: "/me.jpeg",
   skills: [
     "ReactJS",
@@ -119,7 +119,6 @@ export const DATA: IResumeData = {
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
-    // { href: "/blog", icon: NotebookIcon, label: "Blog" },
   ],
   contact: {
     email: "in.amannegi@gmail.com",
@@ -254,7 +253,7 @@ export const DATA: IResumeData = {
       start: "Dec 2020",
       end: "Jul 2022",
       description:
-        "Built Flutter applications of all kinds for clients worldwide. Served 20+ clients with a 5-star rating.",
+        "Built Flutter applications of all kinds for clients worldwide, serving 20+ clients while holding a 5-star rating.",
     },
     {
       company: "Technofox Solutions",
