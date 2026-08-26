@@ -82,14 +82,13 @@ interface IResumeData {
 export const DATA: IResumeData = {
   name: "Aman Negi",
   initials: "AN",
-  url: "https://asterjoules.netlify.app",
-  location: "Uttarakhand, India",
-  locationLink: "https://www.google.com/maps/place/uttarakhand",
+  url: "https://amannegi.in",
+  location: "Bengaluru, Karnataka, India",
+  locationLink: "https://www.google.com/maps/place/bengaluru",
   description:
-    "I'm an app & web developer, a freelancer, and a big fan of open-source communities. Oh, and did I mention I love Flutter? 💙",
-  // description: '',
+    "I build AI agents that do security work at Simbian. Product & UI engineering, LLM features, and open source since 2018. 💙",
   summary:
-    "I started my journey as an Android developer, but transitioned to Flutter soon after its launch. After working as a freelancer for some time, I discovered the world of open source, and the idea of having proof of work and code ownership really resonated with me. Since then, I’ve had the privilege of participating in two prestigious open source programs, Google Summer of Code (GSoC) and GitHub Octernships. These opportunities have been transformative, offering immense growth both as a developer and on a personal level. \n\nFollowing this, I joined my first offline internship at CRED, which turned out to be a truly delightful experience and one of the most rewarding phases of my journey ~ both in terms of hands-on learning and overall professional growth.",
+    "I started in open source. Rocket.Chat merged my first real contribution in 2023, Google Summer of Code took me on as a contributor in 2024, and by 2025 I was mentoring someone else’s GSoC project there. Somewhere in the middle I gave my first talk, on open source, at FOSS United in my hometown. \n\nThat path led to CRED, where I spent seven months as a web engineer. I automated brand ad creation and cut campaign turnaround by 90%, and shipped Growth and Rewards campaigns from design through A/B testing to rollout. \n\nNow I build AI agents that do security work at Simbian. I wired Nuclei, ZAP and a supply-chain scanning pipeline into our Pentest Agent, then built the LLM layer on top: a validation loop that filters scanner findings before they reach a human, on-demand retest, live reasoning traces, and verdict summaries. I also moved our highest-traffic pages onto React and cut page transitions from 2 seconds to under 300ms. \n\nPython, TypeScript, React and Go. Based in Bengaluru.",
   avatarUrl: "/me.jpeg",
   skills: [
     "ReactJS",
@@ -98,6 +97,8 @@ export const DATA: IResumeData = {
     "JavaScript",
     "Flutter",
     "Django",
+    "Go",
+    "PostgreSQL",
     "ExpressJS",
     "TailwindCSS",
     // Languages
@@ -121,26 +122,26 @@ export const DATA: IResumeData = {
     // { href: "/blog", icon: NotebookIcon, label: "Blog" },
   ],
   contact: {
-    email: "asterjoules@gmail.com",
+    email: "in.amannegi@gmail.com",
     tel: "~",
     social: {
       GitHub: {
         name: "GitHub",
-        url: "https://github.com/amannegi",
+        url: "https://github.com/AmanNegi",
         icon: Icons.github,
 
         navbar: true,
       },
       LinkedIn: {
         name: "LinkedIn",
-        url: "https://www.linkedin.com/in/aman-negi-3a1a221a9/",
+        url: "https://linkedin.com/in/aman-negi-in",
         icon: Icons.linkedin,
 
         navbar: true,
       },
       X: {
         name: "X",
-        url: "https://twitter.com/asterjoules",
+        url: "https://x.com/asterjoules",
         icon: Icons.x,
 
         navbar: true,
@@ -167,33 +168,45 @@ export const DATA: IResumeData = {
       href: "https://simbian.ai",
       badges: [],
       location: 'Bangalore',
-      title: "SDE Intern",
+      title: "Software Engineer",
       logoUrl: '/simbian.jpeg',
-      start: 'Sept 2025',
+      start: 'Aug 2025',
       end: 'Present',
-      description: 'Designed and delivered end-to-end workflows across multiple agents, including the GRC Agent and Pentest Agent, integrating backend and frontend systems for seamless functionality, while leading a comprehensive UI/UX overhaul and migrating the product from Django Templates to React, resulting in improved performance, scalability, and a more intuitive user experience.',
+      description: 'Integrated Nuclei, ZAP, and a supply-chain scanning pipeline into the Pentest Agent, then layered LLM features on top: a validation loop that filters scanner findings through the agent, on-demand retest, live reasoning traces, and verdict summaries. Also designed end-to-end workflows for the GRC Agent and migrated the highest-traffic pages (Auth, Integrations, Branding) from Django templates to React, cutting page-transition latency from ~2s to under 300ms.',
     },
     {
       company: "CRED",
       href: "https://cred.club",
       badges: [],
-      location: "Indirangar, Bangalore",
-      title: "SDE Intern",
+      location: "Bengaluru, India",
+      title: "Web Intern",
       logoUrl: "/cred.jpeg",
       start: 'Feb 2025',
       end: 'Aug 2025',
-      description: 'Joined the Growth & Rewards team and automated the ad creation process for brands, reducing developer dependency and cutting overall turnaround time by 90%, while also launching data-driven campaigns that resulted in a measurable increase in returning user activity and session frequency.',
+      description: 'Joined the Growth & Rewards team and automated brand ad production into a template and JSON-contract system on CRED\'s internal platform, cutting turnaround from 1-2 weeks to ~2 days and taking engineering out of the loop entirely. Also shipped Growth & Rewards campaigns end-to-end, from design through A/B testing to rollout, owning copy, targeting, and instrumentation.',
+    },
+    {
+      company: "Google Summer of Code 2025",
+      href: "https://summerofcode.withgoogle.com/archive/2025/projects/GuuttcoV",
+      badges: [],
+      location: "Remote",
+      title: "GSoC'25 Mentor @Rocket.Chat",
+      logoUrl: "/gsoc.png",
+      start: "May 2025",
+      end: "Jul 2025",
+      description:
+        "Returned to GSoC as a mentor one year after contributing. Co-mentored 'Natural Language Bridge to Legacy Email', an LLM-powered Rocket.Chat app connecting email workflows with chat. Supported technical planning, code reviews, debugging, and milestone execution; the project passed its final evaluation with 9 merged PRs and 106 commits.",
     },
     {
       company: "BitScale.ai",
       href: "https://bitscale.ai/",
       badges: [],
       location: "Remote",
-      title: "Full Stack Contractor",
+      title: "Independent Contractor",
       logoUrl: '/bitscale.jpeg',
       start: 'Nov 2024',
       end: 'Feb 2025',
-      description: 'Assisted in enhancing and maintaining an existing codebase by refactoring and restructuring the project, while also implementing new features, including an LLM-powered capability that enables users to generate formulae automatically.',
+      description: 'Delivered full-stack features and UI pages for an AI-powered GTM platform spanning lead generation, enrichment, and outbound workflows, using Next.js, TypeScript and Go. Built an end-to-end LLM-powered formula generation feature that turns natural-language prompts into custom grid formulae, and refactored legacy code into a more maintainable architecture.',
     },
     {
       company: "Google Summer of Code 2024",
@@ -202,7 +215,7 @@ export const DATA: IResumeData = {
       location: "Remote",
       title: "GSoC'24 @Rocket.Chat",
       logoUrl: "/gsoc.png",
-      start: "May 2024",
+      start: "Jun 2024",
       end: "Aug 2024",
       description:
         "Built a Rocket.Chat app enabling direct GIF generation from chat using react and typescript. While working discovered a bug, fixed it and boosted frontend performance by reducing excessive API calls with debouncing, reducing multiple requests by 90%",
@@ -217,7 +230,7 @@ export const DATA: IResumeData = {
       start: "June 2023",
       end: "Aug 2023",
       description:
-        "Collaborated with the AppFlowy team and contributors to develop the Outline and Template feature. Worked on other minor bugs, improving overall application stability and performance through 10+ PRs. Utilized Flutter and learned about BLoC architecture, Git and GitHub usage in large-scale projects, and industry-grade code abstraction and management techniques.",
+        "Collaborated with the AppFlowy team and contributors to develop the Outline and Template feature. Worked on other minor bugs, improving overall application stability and performance through 14 merged PRs. Utilized Flutter and learned about BLoC architecture, Git and GitHub usage in large-scale projects, and industry-grade code abstraction and management techniques.",
     },
     {
       company: "iWeBron Technologies Private Limited",
@@ -232,12 +245,24 @@ export const DATA: IResumeData = {
         "Contributed to the development of 10+ entry-level web projects, mastering core concepts of React and Node. Automated testing and deployment processes using GitHub Actions (CI/CD), reducing manual efforts by 75%. Implemented Docker and containerization for enhanced project scalability and consistency.",
     },
     {
+      company: "Fiverr",
+      href: "https://www.fiverr.com",
+      badges: [],
+      location: "Remote",
+      logoUrl: "/fiverr.png",
+      title: "Flutter Developer",
+      start: "Dec 2020",
+      end: "Jul 2022",
+      description:
+        "Built Flutter applications of all kinds for clients worldwide. Served 20+ clients with a 5-star rating.",
+    },
+    {
       company: "Technofox Solutions",
       href: "https://www.linkedin.com/company/technofox-solutions/",
       badges: [],
       location: "Remote",
       logoUrl: "/technofox.png",
-      title: "Flutter Developer Intern",
+      title: "Flutter Developer",
       start: "Jun 2020",
       end: "Sep 2020",
       description:
@@ -249,7 +274,7 @@ export const DATA: IResumeData = {
       badges: [],
       location: "Remote",
       logoUrl: "/prescient.jpeg",
-      title: "Junior Flutter Intern",
+      title: "Flutter Intern",
       start: "Apr 2020",
       end: "Sep 2020",
       description:
@@ -257,15 +282,15 @@ export const DATA: IResumeData = {
     },
     {
       company: "Freelancer.com",
-      href: "http://Freelancer.com",
+      href: "https://www.freelancer.com",
       badges: [],
       location: "Remote",
       logoUrl: "/freelancer.png",
-      title: "Freelancer",
+      title: "Android Developer",
       start: "Feb 2018",
       end: "Mar 2020",
       description:
-        "Undertook Flutter projects that allowed acquisition of practical expertise in creating applications with Flutter. Gained hands-on experience and earned compensation for work. Refined Flutter skills and understood the dynamics of freelancing in the tech industry.",
+        "Where it all started, at school age. Took on entry-level Android projects for clients across the globe, earning compensation for the work and learning the dynamics of freelancing in the tech industry.",
     },
   ],
   education: [
@@ -275,7 +300,7 @@ export const DATA: IResumeData = {
       degree: "BTech Computer Science (Lateral Entry) - 8.8 CGPA",
       logoUrl: "/lpu.png", // Added empty string as placeholder
       start: "2023",
-      end: "2026",
+      end: "May 2026",
     },
     {
       school: "Uttaranchal University",
@@ -326,7 +351,7 @@ export const DATA: IResumeData = {
       dates: "",
       active: true,
       description:
-        "FreshNest is an open-source platform that connects local farmers with consumers. I played a key role in developing its full-stack application, managing community contributions, and ensuring code quality. The platform uses state-of-the-art code standards and is well-maintained, making it a great resource for beginner Open Source developers to get started.",
+        "FreshNest is an open-source platform that connects local farmers with consumers. I played a key role in developing its full-stack application, reviewing and merging 39 community pull requests, and ensuring code quality. The platform uses state-of-the-art code standards and is well-maintained, making it a great resource for beginner Open Source developers to get started.",
       technologies: [
         "ReactJS",
         "Flutter",
@@ -357,8 +382,8 @@ export const DATA: IResumeData = {
       dates: "",
       active: true,
       description:
-        "Developed an application with 30+ demo screens, that can be freely used by the community as templates. Documented codebase for easy implementation and integration. Showcases the use of popular as well as niche widgets available in Flutter. An open source project with more than 1000+ downloads and 50+ stars on GitHub.",
-      technologies: ["1K+ downloads", "Flutter", "GitHub"],
+        "Developed an application with 22 demo flows and 29 documented screens, that can be freely used by the community as templates. Documented codebase for easy implementation and integration. Showcases the use of popular as well as niche widgets available in Flutter. My most successful open source project, with 81 stars and 25 forks on GitHub.",
+      technologies: ["81★ · 25 forks", "Flutter", "GitHub"],
       links: [
         {
           type: "Play Store",
@@ -443,13 +468,13 @@ export const DATA: IResumeData = {
       dates: "",
       active: true,
       description:
-        "Developed with [Nabhag](https://github.com/Nabhag8848) in an MLH Hackathon. A revolutionary barber app allowing users to register seats in advance, optimize schedules, and receive real-time updates. Includes personalized profiles, reviews, and loyalty programs to enhance transparency.",
+        "Developed with [Nabhag](https://github.com/Nabhag8848) in an MLH Hackathon. A music streaming app for traditional Indian sounds. Won the Cultural Diversity Hack category at Hack Around the World 2 (MLH, Feb 2023).",
       technologies: [
         "Flutter",
         "NodeJS",
         "MongoDB",
         "TypeScript",
-        "Sponsor Winner (🏆)",
+        "Category Winner (🏆)",
       ],
       links: [
         {
@@ -494,7 +519,7 @@ export const DATA: IResumeData = {
       title: "Co-Ride",
       href: "",
       description:
-        "An application that connects people traveling in the same direction, reducing single-occupancy vehicles, air pollution, fuel consumption, and carbon emissions. Won second place at Hack-ccelerate, MLH Hackathon.",
+        "An application that connects people traveling in the same direction, reducing single-occupancy vehicles, air pollution, fuel consumption, and carbon emissions. Won 2nd Overall at Hack-ccelerate (MLH, Feb 2023).",
       technologies: ["Flutter", "GoogleMaps", "Second Winner (🏆)"],
       links: [
         {
@@ -517,8 +542,8 @@ export const DATA: IResumeData = {
       title: "Local Vendor App",
       href: "",
       description:
-        "A cost-effective solution for vendors to create their own apps. Admins manage items, provide chat support, and send push notifications. Users browse, order, book tables, and chat with support. Enhances choice and connects local businesses with customers.",
-      technologies: ["Flutter", "Firebase DB", "Firebase Storage", "GitHub"],
+        "A cost-effective solution for vendors to create their own apps. Admins manage items, provide chat support, and send push notifications. Users browse, order, book tables, and chat with support. Enhances choice and connects local businesses with customers. Won 3rd Overall at Hack-commerce (MLH, Jan 2023).",
+      technologies: ["Flutter", "Firebase DB", "Firebase Storage", "Third Winner (🏆)"],
       links: [
         {
           type: "Source",
