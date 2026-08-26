@@ -5,6 +5,8 @@ import Link from "next/link";
 export const metadata = {
   title: "Blog",
   description: "My thoughts on software development, life, and more.",
+  // Kept out of search until the blog is something worth landing on.
+  robots: { index: false, follow: false },
 };
 
 const BLUR_FADE_DELAY = 0.04;

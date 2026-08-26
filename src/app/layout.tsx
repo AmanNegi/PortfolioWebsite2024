@@ -48,6 +48,29 @@ export const metadata: Metadata = {
   },
 };
 
+// Person schema, so a name search can resolve to a knowledge panel rather than
+// just a blue link. Built from DATA so it can't drift from the rendered page.
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: DATA.name,
+  url: DATA.url,
+  image: `${DATA.url}${DATA.avatarUrl}`,
+  description: DATA.description,
+  email: DATA.contact.email,
+  jobTitle: DATA.work[0].title,
+  worksFor: { "@type": "Organization", name: DATA.work[0].company },
+  address: { "@type": "PostalAddress", addressLocality: DATA.location },
+  alumniOf: DATA.education.map((school) => ({
+    "@type": "EducationalOrganization",
+    name: school.school,
+  })),
+  knowsAbout: DATA.skills,
+  sameAs: Object.values(DATA.contact.social)
+    .map((social) => social.url)
+    .filter((url) => url !== "#"),
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -55,6 +78,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
+      </head>
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased max-w-2xl mx-auto py-12 sm:py-24 px-6",
