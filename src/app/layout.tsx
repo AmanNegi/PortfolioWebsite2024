@@ -15,10 +15,13 @@ const fontSans = FontSans({
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.name,
+    // The bare name is shared with several other people; the descriptor is what
+    // tells a search engine which Aman Negi this is.
+    default: `${DATA.name} — Software Engineer at Simbian`,
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
+  alternates: { canonical: "/" },
   openGraph: {
     title: `${DATA.name}`,
     description: DATA.description,

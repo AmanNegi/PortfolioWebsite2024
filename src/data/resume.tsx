@@ -82,7 +82,7 @@ interface IResumeData {
 export const DATA: IResumeData = {
   name: "Aman Negi",
   initials: "AN",
-  url: "https://amannegi.in",
+  url: "https://www.amannegi.in",
   location: "Bengaluru, Karnataka, India",
   locationLink: "https://www.google.com/maps/place/bengaluru",
   description:
