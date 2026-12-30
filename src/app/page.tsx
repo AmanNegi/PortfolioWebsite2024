@@ -26,7 +26,7 @@ function CompanyLogo({ src, className }: { src: string; className: string }) {
       alt=""
       width={72}
       height={72}
-      className={cn("rounded-full border bg-white object-contain", className)}
+      className={cn("rounded-full bg-white object-contain", className)}
     />
   );
 }
@@ -122,7 +122,7 @@ export default function Page() {
               subtitle={
                 <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   {DATA.earlierWork.length} roles in Flutter, Android and web
-                  <span className="flex -space-x-1.5 transition-opacity group-aria-expanded:opacity-0">
+                  <span className="flex gap-1 transition-opacity group-aria-expanded:opacity-0">
                     {DATA.earlierWork.map((work) => (
                       <CompanyLogo
                         key={work.company}
@@ -216,20 +216,6 @@ export default function Page() {
               />
             ))}
           </div>
-        </section>
-
-        <section id="contact" className="scroll-mt-9">
-          <h2 className="mb-4 text-xl font-bold tracking-tight">Contact</h2>
-          <p className="rounded-2xl border px-4 py-4 text-[15px] text-muted-foreground sm:px-5">
-            Email me at{" "}
-            <a
-              href={EMAIL_HREF}
-              className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
-            >
-              {DATA.contact.email}
-            </a>
-            .
-          </p>
         </section>
       </main>
     </div>

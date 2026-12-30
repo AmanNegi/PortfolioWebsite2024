@@ -16,7 +16,12 @@ export function ProjectCard({ project }: { project: IProject }) {
           "sm:col-span-2 sm:grid sm:grid-cols-[1.1fr_1fr] sm:items-center sm:gap-6",
       )}
     >
-      <div className="overflow-hidden rounded-xl border">
+      <div
+        className={cn(
+          "overflow-hidden rounded-xl",
+          project.hasImageBorder && "border",
+        )}
+      >
         <Image
           src={project.image}
           alt=""

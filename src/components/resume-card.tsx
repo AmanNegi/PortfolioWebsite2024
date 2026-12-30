@@ -39,7 +39,7 @@ export function ResumeCard({
 
   const summary = (
     <>
-      <Avatar className="size-11 border bg-white">
+      <Avatar className="size-11 bg-white">
         {!icon && (
           <AvatarImage src={logoUrl} alt="" className="object-contain" />
         )}

@@ -29,6 +29,7 @@ export interface IProject {
     icon: ReactNode;
   }[];
   image: string;
+  hasImageBorder?: boolean;
 }
 
 interface IResumeData {
@@ -340,6 +341,7 @@ export const DATA: IResumeData = {
         },
       ],
       image: "/projects/nammasatya_banner.png",
+      hasImageBorder: true,
     },
     {
       title: "Apps.AI.GIF",
