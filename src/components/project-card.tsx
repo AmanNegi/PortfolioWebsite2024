@@ -1,116 +1,85 @@
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import type { IProject } from "@/data/resume";
 import { cn } from "@/lib/utils";
+import { ArrowUpRightIcon } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import Markdown from "react-markdown";
 
-interface Props {
-  title: string;
-  href?: string;
-  description: string;
-  dates: string;
-  tags: readonly string[];
-  link?: string;
-  image?: string;
-  video?: string;
-  links?: readonly {
-    icon: React.ReactNode;
-    type: string;
-    href: string;
-  }[];
-  className?: string;
-}
+export function ProjectCard({ project }: { project: IProject }) {
+  const { title, kicker, href, featured, description, technologies, links } =
+    project;
 
-export function ProjectCard({
-  title,
-  href,
-  description,
-  dates,
-  tags,
-  link,
-  image,
-  video,
-  links,
-  className,
-}: Props) {
   return (
-    <Card
-      className={
-        "flex flex-col overflow-hidden border hover:shadow-lg transition-all duration-300 ease-out h-full"
-      }
+    <article
+      className={cn(
+        "group relative flex flex-col gap-4 rounded-2xl border p-4 transition-colors hover:bg-muted/40",
+        featured &&
+          "sm:col-span-2 sm:grid sm:grid-cols-[1.1fr_1fr] sm:items-center sm:gap-6",
+      )}
     >
-      <Link
-        href={href || "#"}
-        className={cn("block cursor-pointer", className)}
-      >
-        {video && (
-          <video
-            src={video}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="pointer-events-none mx-auto h-40 w-full object-cover object-top" // needed because random black line at bottom of video
-          />
-        )}
-        {image && (
-          <Image
-            src={image}
-            alt={title}
-            width={500}
-            height={300}
-            className="h-40 w-full overflow-hidden object-cover object-top"
-          />
-        )}
-      </Link>
-      <CardHeader className="px-2">
-        <div className="space-y-1">
-          <CardTitle className="mt-1 text-base">{title}</CardTitle>
-          <time className="font-sans text-xs">{dates}</time>
-          <div className="hidden font-sans text-xs underline print:visible">
-            {link?.replace("https://", "").replace("www.", "").replace("/", "")}
-          </div>
-          <Markdown className="prose max-w-full text-pretty font-sans text-xs text-muted-foreground dark:prose-invert">
-            {description}
-          </Markdown>
-        </div>
-      </CardHeader>
-      <CardContent className="mt-auto flex flex-col px-2">
-        {tags && tags.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1">
-            {tags?.map((tag) => (
-              <Badge
-                className="px-1 py-0 text-[10px]"
-                variant="secondary"
-                key={tag}
+      <div className="overflow-hidden rounded-xl border">
+        <Image
+          src={project.image}
+          alt=""
+          width={760}
+          height={428}
+          className="aspect-[16/9] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transform-none"
+        />
+      </div>
+      <div className="flex flex-1 flex-col items-start">
+        <p className="text-xs font-medium text-muted-foreground">{kicker}</p>
+        <h3
+          className={cn(
+            "mt-1 font-semibold leading-tight tracking-tight",
+            featured ? "text-[22px]" : "text-[17px]",
+          )}
+        >
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-1 rounded-sm after:absolute after:inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {title}
+            <ArrowUpRightIcon
+              aria-hidden
+              className="size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </a>
+        </h3>
+        <Markdown
+          className="mt-2 text-pretty text-sm leading-relaxed text-muted-foreground"
+          components={{
+            a: ({ href, children }) => (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener"
+                className="relative z-10 text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
               >
-                {tag}
-              </Badge>
-            ))}
-          </div>
-        )}
-      </CardContent>
-      <CardFooter className="px-2 pb-2">
-        {links && links.length > 0 && (
-          <div className="flex flex-row flex-wrap items-start gap-1">
-            {links?.map((link, idx) => (
-              <Link href={link?.href} key={idx} target="_blank">
-                <Badge key={idx} className="flex gap-2 px-2 py-1 text-[10px]">
-                  {link.icon}
-                  {link.type}
-                </Badge>
-              </Link>
-            ))}
-          </div>
-        )}
-      </CardFooter>
-    </Card>
+                {children}
+              </a>
+            ),
+          }}
+        >
+          {description}
+        </Markdown>
+        <p className="mt-3 text-xs font-medium">{technologies.join(" · ")}</p>
+        <div className="relative z-10 mt-2 flex flex-wrap gap-x-4">
+          {links.map((link) => (
+            <a
+              key={link.type}
+              href={link.href}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-1.5 py-1.5 text-[13px] text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {link.icon}
+              {link.type}
+              <span className="sr-only"> for {title}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </article>
   );
 }

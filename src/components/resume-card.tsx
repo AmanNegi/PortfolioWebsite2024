@@ -1,121 +1,138 @@
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
-import { ChevronRightIcon } from "lucide-react";
-import Link from "next/link";
-import React from "react";
+import { ArrowUpRightIcon, ChevronDownIcon } from "lucide-react";
+import { ReactNode, useId, useState } from "react";
 
 interface ResumeCardProps {
-  logoUrl: string;
-  altText: string;
+  logoUrl?: string;
+  icon?: ReactNode;
   title: string;
-  subtitle?: string;
+  subtitle: ReactNode;
+  highlight?: string;
+  roles?: readonly { title: string; period: string }[];
   href?: string;
-  badges?: readonly string[];
   period: string;
-  description?: string;
+  defaultExpanded?: boolean;
+  panelClassName?: string;
+  className?: string;
+  children?: ReactNode;
 }
-export const ResumeCard = ({
+
+export function ResumeCard({
   logoUrl,
-  altText,
+  icon,
   title,
   subtitle,
+  highlight,
+  roles,
   href,
-  badges,
   period,
-  description,
-}: ResumeCardProps) => {
-  const [isExpanded, setIsExpanded] = React.useState(false);
+  defaultExpanded = false,
+  panelClassName,
+  className,
+  children,
+}: ResumeCardProps) {
+  const [isExpanded, setIsExpanded] = useState(defaultExpanded);
+  const panelId = useId();
 
-  const handleClick = (e: any) => {
-    if (description) {
-      e.preventDefault();
-      setIsExpanded(!isExpanded);
-    }
-  };
+  const summary = (
+    <>
+      <Avatar className="size-11 border bg-white">
+        {!icon && (
+          <AvatarImage src={logoUrl} alt="" className="object-contain" />
+        )}
+        <AvatarFallback>{icon ?? title[0]}</AvatarFallback>
+      </Avatar>
+      <span className="min-w-0 flex-1">
+        <span className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+          <span className="text-[15px] font-semibold leading-snug">
+            {title}
+          </span>
+          <span className="shrink-0 text-[13px] text-muted-foreground">
+            {period}
+          </span>
+        </span>
+        {roles ? (
+          roles.map((role) => (
+            <span key={role.title} className="block text-[13px]">
+              {role.title}{" "}
+              <span className="whitespace-nowrap text-muted-foreground">
+                <span className="hidden sm:inline">· </span>
+                {role.period}
+              </span>
+            </span>
+          ))
+        ) : (
+          <span className="block text-[13px]">{subtitle}</span>
+        )}
+        {highlight && (
+          <span className="mt-1 block text-[13px] text-muted-foreground group-aria-expanded:hidden">
+            {highlight}
+          </span>
+        )}
+      </span>
+    </>
+  );
+
+  if (!children) {
+    return (
+      <div className={cn("flex gap-4 px-4 py-3.5 sm:px-5", className)}>
+        {summary}
+      </div>
+    );
+  }
 
   return (
-    <div
-      // href={href || "#"}
-      className="block cursor-pointer"
-      onClick={handleClick}
-    >
-      <Card className="flex">
-        <div className="flex-none">
-          <Avatar className="border size-12 m-auto bg-muted-background dark:bg-foreground">
-            <AvatarImage
-              src={logoUrl}
-              alt={altText}
-              className="object-contain"
-              onClick={(e) => {
-                if (href && href.trim().length > 0) {
-                  try {
-                    const url = new URL(href.trim());
-                    window.open(url, '_blank');
-                  } catch (e) {
-                    // invalid url
-                  }
-                }
-                e.stopPropagation();
-              }}
-            />
-            <AvatarFallback>{altText[0]}</AvatarFallback>
-          </Avatar>
+    <div className="transition-colors hover:bg-muted/40">
+      <h3>
+        <button
+          type="button"
+          aria-expanded={isExpanded}
+          aria-controls={panelId}
+          onClick={() => setIsExpanded(!isExpanded)}
+          className="group flex w-full gap-4 px-4 py-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-5"
+        >
+          {summary}
+          <ChevronDownIcon
+            aria-hidden
+            className={cn(
+              "mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform duration-300",
+              isExpanded && "rotate-180",
+            )}
+          />
+        </button>
+      </h3>
+      <div
+        id={panelId}
+        className={cn(
+          "grid transition-all duration-300 ease-out motion-reduce:transition-none",
+          isExpanded ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]",
+        )}
+      >
+        <div className="overflow-hidden">
+          <div
+            className={cn(
+              "space-y-3 px-4 pb-5 text-sm leading-relaxed text-muted-foreground sm:pl-20 sm:pr-[52px]",
+              panelClassName,
+            )}
+          >
+            {children}
+            {href && (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-1 py-1 text-[13px] font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+              >
+                View details<span className="sr-only"> about {title}</span>
+                <ArrowUpRightIcon aria-hidden className="size-3.5" />
+              </a>
+            )}
+          </div>
         </div>
-        <div className="flex-grow ml-4 items-center flex-col group">
-          <CardHeader>
-            <div className="flex items-center justify-between gap-x-2 text-base">
-              <h3 className="inline-flex items-center justify-center font-semibold leading-none text-xs sm:text-sm">
-                {title}
-                {badges && (
-                  <span className="inline-flex gap-x-1">
-                    {badges.map((badge, index) => (
-                      <Badge
-                        variant="secondary"
-                        className="align-middle text-xs"
-                        key={index}
-                      >
-                        {badge}
-                      </Badge>
-                    ))}
-                  </span>
-                )}
-                <ChevronRightIcon
-                  className={cn(
-                    "size-4 translate-x-0 transform opacity-0 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:opacity-100",
-                    isExpanded ? "rotate-90" : "rotate-0"
-                  )}
-                />
-              </h3>
-              <div className="text-xs text-muted-foreground text-right">
-                {period}
-              </div>
-            </div>
-            {subtitle && <div className="font-sans text-xs">{subtitle}</div>}
-          </CardHeader>
-          {description && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{
-                opacity: isExpanded ? 1 : 0,
-
-                height: isExpanded ? "auto" : 0,
-              }}
-              transition={{
-                duration: 0.7,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="mt-2 text-xs sm:text-sm"
-            >
-              {description}
-            </motion.div>
-          )}
-        </div>
-      </Card>
+      </div>
     </div>
   );
-};
+}

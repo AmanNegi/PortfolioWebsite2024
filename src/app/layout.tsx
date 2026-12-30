@@ -1,4 +1,3 @@
-import Navbar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
@@ -17,7 +16,7 @@ export const metadata: Metadata = {
   title: {
     // The bare name is shared with several other people; the descriptor is what
     // tells a search engine which Aman Negi this is.
-    default: `${DATA.name} — Software Engineer at Simbian`,
+    default: `${DATA.name} — Software Engineer, AI Agents`,
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
@@ -61,17 +60,16 @@ const personSchema = {
   image: `${DATA.url}${DATA.avatarUrl}`,
   description: DATA.description,
   email: DATA.contact.email,
-  jobTitle: DATA.work[0].title,
-  worksFor: { "@type": "Organization", name: DATA.work[0].company },
+  jobTitle: "Software Engineer",
   address: { "@type": "PostalAddress", addressLocality: DATA.location },
   alumniOf: DATA.education.map((school) => ({
     "@type": "EducationalOrganization",
     name: school.school,
   })),
-  knowsAbout: DATA.skills,
+  knowsAbout: DATA.skills.flatMap((skill) => skill.items),
   sameAs: Object.values(DATA.contact.social)
     .map((social) => social.url)
-    .filter((url) => url !== "#"),
+    .filter((url) => url.startsWith("https://")),
 };
 
 export default function RootLayout({
@@ -90,14 +88,13 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased max-w-2xl mx-auto py-12 sm:py-24 px-6",
+          "min-h-screen bg-background font-sans antialiased",
           fontSans.variable
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="light">
           <TooltipProvider delayDuration={0}>
             {children}
-            <Navbar />
           </TooltipProvider>
         </ThemeProvider>
       </body>

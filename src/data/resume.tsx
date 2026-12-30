@@ -1,6 +1,35 @@
 import { Icons } from "@/components/icons";
-import { HomeIcon, LucideProps } from "lucide-react";
+import { LucideProps } from "lucide-react";
 import { ReactNode } from "react";
+
+export interface IWork {
+  company: string;
+  href: string;
+  location: string;
+  title: string;
+  roles?: { title: string; period: string }[];
+  defaultExpanded?: boolean;
+  highlight?: string;
+  logoUrl: string;
+  start: string;
+  end: string;
+  description: string;
+}
+
+export interface IProject {
+  title: string;
+  kicker: string;
+  href: string;
+  featured?: boolean;
+  description: string;
+  technologies: string[];
+  links: {
+    type: string;
+    href: string;
+    icon: ReactNode;
+  }[];
+  image: string;
+}
 
 interface IResumeData {
   name: string;
@@ -9,14 +38,10 @@ interface IResumeData {
   location: string;
   locationLink: string;
   description: string;
-  summary: string;
+  status: string;
   avatarUrl: string;
-  skills: string[];
-  navbar: {
-    href: string;
-    icon: React.ComponentType<LucideProps>;
-    label: string;
-  }[];
+  resumeUrl: string;
+  skills: { group: string; items: string[] }[];
   contact: {
     email: string;
     tel: string;
@@ -25,21 +50,12 @@ interface IResumeData {
         name: string;
         url: string;
         icon: React.ComponentType<LucideProps>;
-        navbar: boolean;
+        showInSidebar: boolean;
       };
     };
   };
-  work: {
-    company: string;
-    href: string;
-    badges: string[];
-    location: string;
-    title: string;
-    logoUrl: string;
-    start: string;
-    end: string;
-    description: string;
-  }[];
+  work: IWork[];
+  earlierWork: IWork[];
   education: {
     school: string;
     href: string;
@@ -48,21 +64,7 @@ interface IResumeData {
     start: string;
     end: string;
   }[];
-  projects: {
-    title: string;
-    href: string;
-    dates: string;
-    active: boolean;
-    description: string;
-    technologies: string[];
-    links: {
-      type: string;
-      href: string;
-      icon: ReactNode;
-    }[];
-    image: string;
-    video: string | undefined;
-  }[];
+  projects: IProject[];
   hackathons: {
     title: string;
     dates: string;
@@ -86,39 +88,22 @@ export const DATA: IResumeData = {
   location: "Bengaluru, Karnataka, India",
   locationLink: "https://www.google.com/maps/place/bengaluru",
   description:
-    "I build defensive AI agents at Simbian. Product & UI engineering, LLM features, and open source since 2018. 💙",
-  summary:
-    "I started in open source. Rocket.Chat merged my first real contribution in 2023, Google Summer of Code took me on as a contributor in 2024, and by 2025 I was mentoring someone else’s GSoC project there. Somewhere in the middle I gave my first talk, on open source, at FOSS United in my hometown. \n\nThat path led to CRED, where I spent seven months as a web engineer. I automated brand ad creation and cut campaign turnaround by 90%, and shipped Growth and Rewards campaigns from design through A/B testing to rollout. \n\nNow I'm at Simbian. Attackers already run AI on the offensive side, so we take the same approach on the defensive side. We build agents that automate network security operations: SOC, Pentest, and ThreatHunt. \n\nPython, TypeScript, React and Go. Based in Bengaluru.",
+    "I build AI agents and the interfaces around them. Now building in stealth, previously at Simbian and CRED, and in open source since 2018.",
+  status: "Building in stealth · Bengaluru",
   avatarUrl: "/me.jpeg",
+  resumeUrl: "/aman-negi-resume.pdf",
   skills: [
-    "ReactJS",
-    "NextJS",
-    "TypeScript",
-    "JavaScript",
-    "Flutter",
-    "Django",
-    "Go",
-    "PostgreSQL",
-    "ExpressJS",
-    "TailwindCSS",
-    // Languages
-    "Dart",
-    "Java",
-    "C/C++",
-    "Python",
-    "SQL",
-    // Tools
-    "Vim",
-    "Git",
-    "GitHub",
-    "Docker",
-    "Postman",
-    "Android Studio",
-    "VS Code",
-    "IntelliJ",
-  ],
-  navbar: [
-    { href: "/", icon: HomeIcon, label: "Home" },
+    {
+      group: "AI",
+      items: ["AI Agents", "LLM Integration", "Strands Agents", "Langfuse", "Claude Code", "Codex"],
+    },
+    {
+      group: "Languages",
+      items: ["Python", "TypeScript", "JavaScript", "Go", "SQL", "Java", "Dart", "C/C++"],
+    },
+    { group: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Flutter"] },
+    { group: "Backend", items: ["Django", "Express", "Spring Boot", "PostgreSQL"] },
+    { group: "Tools", items: ["Docker", "Git"] },
   ],
   contact: {
     email: "in.amannegi@gmail.com",
@@ -129,62 +114,77 @@ export const DATA: IResumeData = {
         url: "https://github.com/AmanNegi",
         icon: Icons.github,
 
-        navbar: true,
+        showInSidebar: true,
       },
       LinkedIn: {
         name: "LinkedIn",
         url: "https://linkedin.com/in/aman-negi-in",
         icon: Icons.linkedin,
 
-        navbar: true,
+        showInSidebar: true,
       },
       X: {
         name: "X",
         url: "https://x.com/asterjoules",
         icon: Icons.x,
 
-        navbar: true,
+        showInSidebar: true,
       },
       Youtube: {
-        name: "Youtube",
+        name: "YouTube",
         url: "https://www.youtube.com/@asterjoules",
         icon: Icons.youtube,
-        navbar: true,
+        showInSidebar: true,
       },
       Instagram: {
         name: "Instagram",
         url: "https://www.instagram.com/amannegi.in",
         icon: Icons.instagram,
-        navbar: true,
+        showInSidebar: false,
       },
       email: {
         name: "Send Email",
-        url: "#",
+        url: "mailto:in.amannegi@gmail.com",
         icon: Icons.email,
 
-        navbar: false,
+        showInSidebar: false,
       },
     },
   },
 
   work: [
     {
+      company: "Stealth",
+      href: "",
+      location: "Bengaluru, India",
+      title: "Builder",
+      logoUrl: "",
+      start: "Nov 2026",
+      end: "Present",
+      description: "",
+    },
+    {
       company: "Simbian.ai",
+      highlight: "Built LLM features for the Pentest Agent and moved key pages to React.",
       href: "https://simbian.ai",
-      badges: [],
       location: 'Bangalore',
       title: "Software Engineer",
+      roles: [
+        { title: "Software Engineer", period: "Jun 2026 - Oct 2026" },
+        { title: "SDE Intern", period: "Aug 2025 - May 2026" },
+      ],
+      defaultExpanded: true,
       logoUrl: '/simbian.jpeg',
       start: 'Aug 2025',
-      end: 'Present',
+      end: 'Oct 2026',
       description: 'Integrated Nuclei, ZAP, and a supply-chain scanning pipeline into the Pentest Agent, then layered LLM features on top: a validation loop that filters scanner findings through the agent, on-demand retest, live reasoning traces, and verdict summaries. Also designed end-to-end workflows for the GRC Agent and migrated the highest-traffic pages (Auth, Integrations, Branding) from Django templates to React, cutting page-transition latency from ~2s to under 300ms.',
     },
     {
       company: "CRED",
+      highlight: "Cut brand ad turnaround from 1-2 weeks to ~2 days.",
       href: "https://cred.club",
-      badges: [],
       location: "Bengaluru, India",
-      title: "Web Intern",
+      title: "Software Engineer Intern",
       logoUrl: "/cred.jpeg",
       start: 'Feb 2025',
       end: 'Aug 2025',
@@ -192,8 +192,8 @@ export const DATA: IResumeData = {
     },
     {
       company: "Google Summer of Code 2025",
+      highlight: "Co-mentored an LLM app that connects email with chat.",
       href: "https://summerofcode.withgoogle.com/archive/2025/projects/GuuttcoV",
-      badges: [],
       location: "Remote",
       title: "GSoC'25 Mentor @Rocket.Chat",
       logoUrl: "/gsoc.png",
@@ -204,8 +204,8 @@ export const DATA: IResumeData = {
     },
     {
       company: "BitScale.ai",
+      highlight: "Built an LLM feature that turns plain English into grid formulas.",
       href: "https://bitscale.ai/",
-      badges: [],
       location: "Remote",
       title: "Independent Contractor",
       logoUrl: '/bitscale.jpeg',
@@ -215,87 +215,84 @@ export const DATA: IResumeData = {
     },
     {
       company: "Google Summer of Code 2024",
+      highlight: "Built AI GIF generation inside Rocket.Chat in 12 merged PRs.",
       href: "https://summerofcode.withgoogle.com/programs/2024/projects/41d12z0y",
-      badges: [],
       location: "Remote",
       title: "GSoC'24 @Rocket.Chat",
       logoUrl: "/gsoc.png",
       start: "Jun 2024",
       end: "Aug 2024",
       description:
-        "Built a Rocket.Chat app enabling direct GIF generation from chat using react and typescript. While working discovered a bug, fixed it and boosted frontend performance by reducing excessive API calls with debouncing, reducing multiple requests by 90%",
+        "Built Apps.AI.GIF, a Rocket.Chat app that generates AI GIFs inside chat, in 12 merged PRs. It suggests better prompts with an LLM, checks them for profanity, keeps a history of past GIFs, and uses webhooks so chat never blocks.",
     },
     {
       company: "GitHub Education",
-      badges: [],
+      highlight: "Built the Outline block and Templates for AppFlowy.",
       href: "https://github.com/AppFlowy-IO/AppFlowy/pulls?q=is%3Apr+is%3Aclosed+author%3Aamannegi",
       location: "Remote",
-      title: "GitHub Octern @AppFlowy",
+      title: "GitHub Octernship @AppFlowy",
       logoUrl: "/appflowy.png",
-      start: "June 2023",
+      start: "Jun 2023",
       end: "Aug 2023",
       description:
-        "Collaborated with the AppFlowy team and contributors to develop the Outline and Template feature. Worked on other minor bugs, improving overall application stability and performance through 14 merged PRs. Utilized Flutter and learned about BLoC architecture, Git and GitHub usage in large-scale projects, and industry-grade code abstraction and management techniques.",
+        "Built the Outline block and Templates for AppFlowy, an open-source Notion alternative, in Flutter. Merged 14 PRs across 2023, including fixes for stability and performance.",
     },
+  ],
+  earlierWork: [
     {
-      company: "iWeBron Technologies Private Limited",
+      company: "iWeBron Technologies",
       href: "https://www.linkedin.com/company/iwebron-technologies-private-limited",
-      badges: [],
       location: "Remote",
       logoUrl: "/iwebron.jpeg",
       title: "Software Developer Intern",
-      start: "July 2022",
+      start: "Jul 2022",
       end: "Sep 2022",
       description:
-        "Contributed to the development of 10+ entry-level web projects, mastering core concepts of React and Node. Automated testing and deployment processes using GitHub Actions (CI/CD), reducing manual efforts by 75%. Implemented Docker and containerization for enhanced project scalability and consistency.",
+        "Worked on 10+ web projects in React and Node. Set up automated tests and deploys with GitHub Actions, and packaged apps with Docker.",
     },
     {
       company: "Fiverr",
       href: "https://www.fiverr.com",
-      badges: [],
       location: "Remote",
       logoUrl: "/fiverr.png",
       title: "Flutter Developer",
       start: "Dec 2020",
       end: "Jul 2022",
       description:
-        "Built Flutter applications of all kinds for clients worldwide, serving 20+ clients while holding a 5-star rating.",
+        "Built Flutter apps for 20+ clients worldwide, with a 5-star rating.",
     },
     {
       company: "Technofox Solutions",
       href: "https://www.linkedin.com/company/technofox-solutions/",
-      badges: [],
       location: "Remote",
       logoUrl: "/technofox.png",
       title: "Flutter Developer",
       start: "Jun 2020",
       end: "Sep 2020",
       description:
-        "Led a team of two interns. Oversaw the development of Flutter applications, fostering collaboration and honing leadership abilities. Gained hands-on experience in project management and contributed to the delivery of effective app solutions.",
+        "Built Flutter apps for clients and led a team of two interns.",
     },
     {
       company: "Prescient Automation",
       href: "https://www.linkedin.com/company/prescient-automation/",
-      badges: [],
       location: "Remote",
       logoUrl: "/prescient.jpeg",
       title: "Flutter Intern",
       start: "Apr 2020",
       end: "Sep 2020",
       description:
-        "Worked closely with team lead, gaining insights into collaborative teamwork and honing Flutter skills. Gained solid foundation in both teamwork dynamics and Flutter application development methodologies.",
+        "My first team job. Built Flutter apps alongside the team lead.",
     },
     {
       company: "Freelancer.com",
       href: "https://www.freelancer.com",
-      badges: [],
       location: "Remote",
       logoUrl: "/freelancer.png",
       title: "Android Developer",
       start: "Feb 2018",
       end: "Mar 2020",
       description:
-        "Where it all started, at school age. Took on entry-level Android projects for clients across the globe, earning compensation for the work and learning the dynamics of freelancing in the tech industry.",
+        "Where it all started, while I was still at school. Small paid Android projects for clients around the world.",
     },
   ],
   education: [
@@ -318,276 +315,147 @@ export const DATA: IResumeData = {
   ],
   projects: [
     {
-      title: "Apps.AI.GIF",
-      href: "https://github.com/rocketchat/apps.ai.gif",
+      title: "NammaSatya",
+      kicker: "Hackathon winner · 2026",
+      href: "https://devpost.com/software/nammasatya",
+      featured: true,
       description:
-        "Developed an innovative Rocket.Chat application enabling AI-generated GIFs directly within the platform. Features include GIF generation from user prompts or queries, profanity filtering, and viewing past generations. The app integrates seamlessly with Rocket.Chat, utilizing webhooks for non-blocking experiences and leveraging LLMs for prompt generation and content filtering.",
-      technologies: [
-        "TypeScript",
-        "Apps Engine",
-        "LLM (Text-to-GIF)",
-        "AI Integration",
+        "A fact-checking agent for Bengaluru civic rumours. Paste a viral WhatsApp claim and get a verdict with sources. Built with [Ankit Kiran](https://github.com/Aankirz), it won the Misinformation Layer wildcard prize at Hacknight Bengaluru.",
+      technologies: ["Python", "Next.js", "Claude", "Elasticsearch"],
+      links: [
+        {
+          type: "Devpost",
+          href: "https://devpost.com/software/nammasatya",
+          icon: <Icons.globe className="size-3.5" />,
+        },
+        {
+          type: "Source",
+          href: "https://github.com/Aankirz/NammaSatya",
+          icon: <Icons.github className="size-3.5" />,
+        },
+        {
+          type: "Demo",
+          href: "https://youtu.be/bs4gGsvaTa0",
+          icon: <Icons.youtube className="size-3.5" />,
+        },
       ],
+      image: "/projects/nammasatya_banner.png",
+    },
+    {
+      title: "Apps.AI.GIF",
+      kicker: "Google Summer of Code · 2024",
+      href: "https://github.com/rocketchat/apps.ai.gif",
+      featured: true,
+      description:
+        "Generates AI GIFs inside Rocket.Chat from a short prompt. An LLM suggests better prompts and filters profanity, and webhooks keep the chat responsive.",
+      technologies: ["TypeScript", "Apps Engine", "LLM"],
       links: [
         {
           type: "Source",
           href: "https://github.com/rocketchat/apps.ai.gif",
-          icon: <Icons.github className="size-3" />,
+          icon: <Icons.github className="size-3.5" />,
         },
         {
-          type: "Documentation",
+          type: "Docs",
           href: "https://github.com/amannegi/google-summer-of-code-24",
-          icon: <Icons.globe className="size-3" />,
+          icon: <Icons.globe className="size-3.5" />,
         },
         {
-          type: "Youtube",
+          type: "Demo",
           href: "https://youtu.be/yBfYn37eXyU?si=Uu5Y-jPOyRVu5hHl",
-          icon: <Icons.youtube className="size-3" />,
+          icon: <Icons.youtube className="size-3.5" />,
         },
       ],
       image: "/projects/appsaigif_banner.png",
-      video: "",
-      active: true,
-      dates: "",
+    },
+    {
+      title: "CoverCraft",
+      kicker: "Figma plugin",
+      href: "https://github.com/Nabhag8848/CoverCraft",
+      description:
+        "Updates Hashnode blog covers straight from Figma, with no export or upload. Built with [Nabhag Motivaras](https://github.com/Nabhag8848).",
+      technologies: ["TypeScript", "React", "GraphQL"],
+      links: [
+        {
+          type: "Website",
+          href: "https://cover-craft.vercel.app/",
+          icon: <Icons.globe className="size-3.5" />,
+        },
+        {
+          type: "Source",
+          href: "https://github.com/Nabhag8848/CoverCraft",
+          icon: <Icons.github className="size-3.5" />,
+        },
+        {
+          type: "Demo",
+          href: "https://youtu.be/8emDk72BMaI?si=jbrAVfdco3pwLKAI",
+          icon: <Icons.youtube className="size-3.5" />,
+        },
+      ],
+      image: "/projects/cover_craft_banner.png",
     },
     {
       title: "FreshNest",
+      kicker: "Open source · 39 community PRs merged",
       href: "https://github.com/amannegi/freshnest",
-      dates: "",
-      active: true,
       description:
-        "FreshNest is an open-source platform that connects local farmers with consumers. I played a key role in developing its full-stack application, reviewing and merging 39 community pull requests, and ensuring code quality. The platform uses state-of-the-art code standards and is well-maintained, making it a great resource for beginner Open Source developers to get started.",
-      technologies: [
-        "ReactJS",
-        "Flutter",
-        "MongoDB",
-        "Firebase",
-        "ExpressJS",
-        "GitHub",
-        "Hacktoberfest",
-      ],
+        "A marketplace where local farmers sell directly to buyers, and a friendly first project for new open source contributors.",
+      technologies: ["React", "Flutter", "MongoDB"],
       links: [
         {
           type: "Website",
           href: "https://fresh-nest.netlify.app",
-          icon: <Icons.globe className="size-3" />,
+          icon: <Icons.globe className="size-3.5" />,
         },
         {
           type: "Source",
           href: "https://github.com/amannegi/freshnest",
-          icon: <Icons.github className="size-3" />,
+          icon: <Icons.github className="size-3.5" />,
         },
       ],
       image: "/projects/freshnest_banner.png",
-      video: undefined,
     },
     {
-      title: "UI Kit",
+      title: "Flutter UI Kit",
+      kicker: "Open source · 81 stars",
       href: "https://github.com/amannegi/flutteruikit",
-      dates: "",
-      active: true,
       description:
-        "Developed an application with 22 demo flows and 29 documented screens, that can be freely used by the community as templates. Documented codebase for easy implementation and integration. Showcases the use of popular as well as niche widgets available in Flutter. My most successful open source project, with 81 stars and 25 forks on GitHub.",
-      technologies: ["81★ · 25 forks", "Flutter", "GitHub"],
+        "29 documented Flutter screens that anyone can use as templates. More than 1,000 downloads on the Play Store.",
+      technologies: ["Flutter", "Dart"],
       links: [
         {
           type: "Play Store",
           href: "https://play.google.com/store/apps/details?id=com.aster.flutter_30_days&pcampaignid=web_share",
-          icon: <Icons.playStore className="size-3" />,
+          icon: <Icons.playStore className="size-3.5" />,
         },
         {
           type: "Source",
           href: "https://github.com/amannegi/flutteruikit",
-          icon: <Icons.github className="size-3" />,
+          icon: <Icons.github className="size-3.5" />,
         },
       ],
       image: "/projects/flutter_ui_kit_banner.png",
-      video: undefined,
-    },
-    {
-      title: "CoverCraft - Figma x Hashnode",
-      href: "https://github.com/Nabhag8848/CoverCraft",
-      description:
-        "Developed a seamless integration between Figma and Hashnode, enabling direct updates of blog post banners from Figma. This innovative Figma plugin streamlines the workflow for content creators, allowing them to design and implement custom cover images efficiently.",
-      technologies: [
-        "TypeScript",
-        "React",
-        "GraphQL",
-        "Figma Plugin",
-        "Supabase",
-      ],
-      links: [
-        {
-          type: "Source",
-          href: "https://github.com/Nabhag8848/CoverCraft",
-          icon: <Icons.github className="size-3" />,
-        },
-        {
-          type: "Youtube",
-          href: "https://youtu.be/8emDk72BMaI?si=jbrAVfdco3pwLKAI",
-          icon: <Icons.youtube className="size-3" />,
-        },
-        {
-          type: "Website",
-          href: "https://cover-craft.vercel.app/",
-          icon: <Icons.globe className="size-3" />,
-        },
-      ],
-      image: "/projects/cover_craft_banner.png",
-      video: "",
-      active: true,
-      dates: "",
-    },
-    {
-      title: "Copyable",
-      href: "https://github.com/amannegi/copyable",
-      dates: "",
-      active: true,
-      description:
-        "A web and mobile application build using Flutter, that can be used to save some text and instantly get it when needed. This app is build for content creators, developers, designers and many more people who come across writing the same things again and again.",
-      technologies: ["Flutter", "Firebase", "GitHub"],
-      links: [
-        {
-          type: "Play Store",
-          href: "https://play.google.com/store/apps/details?id=com.aster.copyable&pcampaignid=web_share",
-          icon: <Icons.playStore className="size-3" />,
-        },
-        {
-          type: "Website",
-          href: "https://amannegi.github.io/copyable",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/amannegi/copyable",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-
-      image: "/projects/copyable_banner.png",
-      video: undefined,
-    },
-    {
-      title: "Mystic Melodies",
-      href: "https://github.com/amannegi/mysticmelodies",
-      dates: "",
-      active: true,
-      description:
-        "Developed with [Nabhag](https://github.com/Nabhag8848) in an MLH Hackathon. A music streaming app for traditional Indian sounds. Won the Cultural Diversity Hack category at Hack Around the World 2 (MLH, Feb 2023).",
-      technologies: [
-        "Flutter",
-        "NodeJS",
-        "MongoDB",
-        "TypeScript",
-        "Category Winner (🏆)",
-      ],
-      links: [
-        {
-          type: "Source",
-          href: "https://github.com/amannegi/mysticmelodies",
-          icon: <Icons.github className="size-3" />,
-        },
-        {
-          type: "Youtube",
-          href: "https://youtu.be/j7Dslmie_4s?si=biVgNHiXbjLwYorD",
-          icon: <Icons.youtube className="size-3" />,
-        },
-      ],
-      image: "/projects/mystic_melodies_banner.png",
-      video: undefined,
-    },
-    {
-      title: "TrimTime",
-      href: "",
-      description:
-        "Developed with Nabhag in an MLH Hackathon. A revolutionary barber app allowing users to register seats in advance, optimize schedules, and receive real-time updates. Includes personalized profiles, reviews, and loyalty programs to enhance transparency.",
-      technologies: ["Flutter", "NodeJS", "MongoDB", "TypeScript"],
-      links: [
-        {
-          type: "Source",
-          href: "https://github.com/Nabhag8848/TrimTime",
-          icon: <Icons.github className="size-3" />,
-        },
-
-        {
-          type: "Youtube",
-          href: "https://youtu.be/UaXVTNSsLBE?si=HlL49PCteD2fFLbW",
-          icon: <Icons.youtube className="size-3" />,
-        },
-      ],
-      image: "/projects/trim_time_banner.png",
-      video: undefined,
-      active: true,
-      dates: "",
     },
     {
       title: "Co-Ride",
-      href: "",
+      kicker: "2nd place, Hack-ccelerate · 2023",
+      href: "https://github.com/amannegi/coride",
       description:
-        "An application that connects people traveling in the same direction, reducing single-occupancy vehicles, air pollution, fuel consumption, and carbon emissions. Won 2nd Overall at Hack-ccelerate (MLH, Feb 2023).",
-      technologies: ["Flutter", "GoogleMaps", "Second Winner (🏆)"],
+        "Connects people who travel the same way, so fewer cars carry only one person.",
+      technologies: ["Flutter", "Google Maps"],
       links: [
         {
           type: "Source",
           href: "https://github.com/amannegi/coride",
-          icon: <Icons.github className="size-3" />,
+          icon: <Icons.github className="size-3.5" />,
         },
         {
-          type: "Youtube",
+          type: "Demo",
           href: "https://youtu.be/GjIVa58AbSQ?si=JtxfZ5cDG4wd1uPN",
-          icon: <Icons.youtube className="size-3" />,
+          icon: <Icons.youtube className="size-3.5" />,
         },
       ],
       image: "/projects/coride_banner.png",
-      video: undefined,
-      active: true,
-      dates: "",
-    },
-    {
-      title: "Local Vendor App",
-      href: "",
-      description:
-        "A cost-effective solution for vendors to create their own apps. Admins manage items, provide chat support, and send push notifications. Users browse, order, book tables, and chat with support. Enhances choice and connects local businesses with customers. Won 3rd Overall at Hack-commerce (MLH, Jan 2023).",
-      technologies: ["Flutter", "Firebase DB", "Firebase Storage", "Third Winner (🏆)"],
-      links: [
-        {
-          type: "Source",
-          href: "https://github.com/AmanNegi/LocalVendorApp",
-          icon: <Icons.github className="size-3" />,
-        },
-        {
-          type: "Youtube",
-          href: "https://youtu.be/cMz56Ee0rTQ?si=r69ukCWIAYVBb8op",
-          icon: <Icons.youtube className="size-3" />,
-        },
-      ],
-      image: "/projects/local_vendor_banner.png",
-      video: undefined,
-      active: true,
-      dates: "",
-    },
-    {
-      title: "Self Remedy",
-      href: "",
-      description:
-        "An educational and collaborative app inspired by Wikipedia and open-source projects. Provides information about diseases, allowing users to learn and contribute. Won third place at HackFit 2, MLH Hackathon.",
-      technologies: ["Flutter", "GitHub", "Third Winner (🏆)"],
-      links: [
-        {
-          type: "Source",
-          href: "https://github.com/AmanNegi/SelfRemedy",
-          icon: <Icons.github className="size-3" />,
-        },
-        {
-          type: "Youtube",
-          href: "https://youtu.be/RV37EaMr0FI?si=0yEwrwGccE4YxvoH",
-          icon: <Icons.youtube className="size-3" />,
-        },
-      ],
-      image: "/projects/self_remedy_banner.png",
-      video: undefined,
-      active: true,
-      dates: "",
     },
   ],
   hackathons: [],
