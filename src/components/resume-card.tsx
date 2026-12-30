@@ -1,12 +1,14 @@
 "use client";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { CompanyLogo } from "@/components/company-logo";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { ArrowUpRightIcon, ChevronDownIcon } from "lucide-react";
 import { ReactNode, useId, useState } from "react";
 
 interface ResumeCardProps {
   logoUrl?: string;
+  logoUrlDark?: string;
   icon?: ReactNode;
   title: string;
   subtitle: ReactNode;
@@ -22,6 +24,7 @@ interface ResumeCardProps {
 
 export function ResumeCard({
   logoUrl,
+  logoUrlDark,
   icon,
   title,
   subtitle,
@@ -39,12 +42,13 @@ export function ResumeCard({
 
   const summary = (
     <>
-      <Avatar className="size-11 bg-white">
-        {!icon && (
-          <AvatarImage src={logoUrl} alt="" className="object-contain" />
-        )}
-        <AvatarFallback>{icon ?? title[0]}</AvatarFallback>
-      </Avatar>
+      {logoUrl ? (
+        <CompanyLogo src={logoUrl} darkSrc={logoUrlDark} className="size-11" />
+      ) : (
+        <Avatar className="size-11">
+          <AvatarFallback>{icon ?? title[0]}</AvatarFallback>
+        </Avatar>
+      )}
       <span className="min-w-0 flex-1">
         <span className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
           <span className="text-[15px] font-semibold leading-snug">

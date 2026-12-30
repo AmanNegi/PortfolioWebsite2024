@@ -1,10 +1,10 @@
+import { CompanyLogo } from "@/components/company-logo";
 import { ModeToggle } from "@/components/mode-toggle";
 import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
 import { SectionNav } from "@/components/section-nav";
 import { buttonVariants } from "@/components/ui/button";
 import { DATA } from "@/data/resume";
-import { cn } from "@/lib/utils";
 import { BriefcaseIcon, FileTextIcon, MailIcon } from "lucide-react";
 import Image from "next/image";
 
@@ -18,18 +18,6 @@ const SECTIONS = [
 ];
 
 const EMAIL_HREF = `mailto:${DATA.contact.email}`;
-
-function CompanyLogo({ src, className }: { src: string; className: string }) {
-  return (
-    <Image
-      src={src}
-      alt=""
-      width={72}
-      height={72}
-      className={cn("rounded-full bg-white object-contain", className)}
-    />
-  );
-}
 
 export default function Page() {
   const sidebarLinks = Object.values(DATA.contact.social).filter(
@@ -99,6 +87,7 @@ export default function Page() {
               <ResumeCard
                 key={work.company}
                 logoUrl={work.logoUrl}
+                logoUrlDark={work.logoUrlDark}
                 title={work.company}
                 subtitle={work.title}
                 highlight={work.highlight}
@@ -127,6 +116,7 @@ export default function Page() {
                       <CompanyLogo
                         key={work.company}
                         src={work.logoUrl}
+                        darkSrc={work.logoUrlDark}
                         className="size-5"
                       />
                     ))}
@@ -144,10 +134,14 @@ export default function Page() {
                   >
                     <span
                       aria-hidden
-                      className="absolute bottom-0 left-[22px] top-0 w-px bg-border group-last/item:hidden"
+                      className="absolute bottom-1 left-[22px] top-10 w-px bg-border group-last/item:hidden"
                     />
                     <span className="relative flex w-11 shrink-0 justify-center">
-                      <CompanyLogo src={work.logoUrl} className="size-9" />
+                      <CompanyLogo
+                        src={work.logoUrl}
+                        darkSrc={work.logoUrlDark}
+                        className="size-9"
+                      />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
@@ -210,6 +204,7 @@ export default function Page() {
               <ResumeCard
                 key={education.school}
                 logoUrl={education.logoUrl}
+                logoUrlDark={education.logoUrlDark}
                 title={education.school}
                 subtitle={education.degree}
                 period={`${education.start} - ${education.end}`}

@@ -11,6 +11,7 @@ export interface IWork {
   defaultExpanded?: boolean;
   highlight?: string;
   logoUrl: string;
+  logoUrlDark?: string;
   start: string;
   end: string;
   description: string;
@@ -62,6 +63,7 @@ interface IResumeData {
     href: string;
     degree: string;
     logoUrl: string;
+    logoUrlDark?: string;
     start: string;
     end: string;
   }[];
@@ -210,6 +212,7 @@ export const DATA: IResumeData = {
       location: "Remote",
       title: "Independent Contractor",
       logoUrl: '/bitscale.jpeg',
+      logoUrlDark: "/bitscale-dark.png",
       start: 'Nov 2024',
       end: 'Feb 2025',
       description: 'Delivered full-stack features and UI pages for an AI-powered GTM platform spanning lead generation, enrichment, and outbound workflows, using Next.js, TypeScript and Go. Built an end-to-end LLM-powered formula generation feature that turns natural-language prompts into custom grid formulae, and refactored legacy code into a more maintainable architecture.',
@@ -233,6 +236,7 @@ export const DATA: IResumeData = {
       location: "Remote",
       title: "GitHub Octernship @AppFlowy",
       logoUrl: "/appflowy.png",
+      logoUrlDark: "/appflowy-dark.png",
       start: "Jun 2023",
       end: "Aug 2023",
       description:
@@ -245,6 +249,7 @@ export const DATA: IResumeData = {
       href: "https://www.linkedin.com/company/iwebron-technologies-private-limited",
       location: "Remote",
       logoUrl: "/iwebron.jpeg",
+      logoUrlDark: "/iwebron-dark.png",
       title: "Software Developer Intern",
       start: "Jul 2022",
       end: "Sep 2022",
@@ -267,6 +272,7 @@ export const DATA: IResumeData = {
       href: "https://www.linkedin.com/company/technofox-solutions/",
       location: "Remote",
       logoUrl: "/technofox.png",
+      logoUrlDark: "/technofox-dark.png",
       title: "Flutter Developer",
       start: "Jun 2020",
       end: "Sep 2020",
@@ -278,6 +284,7 @@ export const DATA: IResumeData = {
       href: "https://www.linkedin.com/company/prescient-automation/",
       location: "Remote",
       logoUrl: "/prescient.jpeg",
+      logoUrlDark: "/prescient-dark.png",
       title: "Flutter Intern",
       start: "Apr 2020",
       end: "Sep 2020",
@@ -301,7 +308,8 @@ export const DATA: IResumeData = {
       school: "Lovely Professional University",
       href: "",
       degree: "BTech Computer Science (Lateral Entry) - 8.8 CGPA",
-      logoUrl: "/lpu.png", // Added empty string as placeholder
+      logoUrl: "/lpu.png",
+      logoUrlDark: "/lpu-dark.png",
       start: "2023",
       end: "May 2026",
     },
@@ -309,7 +317,8 @@ export const DATA: IResumeData = {
       school: "Uttaranchal University",
       href: "",
       degree: "Diploma in Computer Science - 9 CGPA",
-      logoUrl: "/uu.jpg", // Added empty string as placeholder
+      logoUrl: "/uu.jpg",
+      logoUrlDark: "/uu-dark.png",
       start: "2020",
       end: "2023",
     },
